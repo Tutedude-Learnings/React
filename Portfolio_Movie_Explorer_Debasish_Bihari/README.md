@@ -1,6 +1,6 @@
 # Portfolio and Movie Explorer
 
-Debasish Bihari's two mini projects for Tutedude's React Essentials assignment. The portfolio uses reusable components and skill props, and lets you switch themes, cycle through three views of the supplied portrait, show a greeting, and give likes. Movie Explorer searches a local collection of Marvel and DC films and brings your selected films together under Favourite Movies.
+My two mini projects for Tutedude's React Essentials assignment. The portfolio uses reusable components and skill props, and lets you switch themes, cycle through three views of the supplied portrait, show a greeting, and give likes. Movie Explorer searches a local collection of Marvel and DC films and brings your selected films together under Favourite Movies.
 
 ## Run locally
 
