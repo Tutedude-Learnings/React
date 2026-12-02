@@ -23,8 +23,6 @@ The `screenshots/` folder includes desktop, tablet, and mobile views of both pro
 
 ## Artwork credits
 
-The portfolio uses Debasish Bihari’s supplied portrait. The cinema banner at `public/images/cinema.webp` was generated with ImageGen from a prompt for an empty teal cinema with a projector beam and space for the heading.
-
 Film cards use promotional artwork from the Apple TV listings.
 
 - [Avengers: Endgame](https://tv.apple.com/us/movie/avengers-endgame/umc.cmc.4ao9tm6b6rz4sy7yj5v13ltf8)
