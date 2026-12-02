@@ -1,0 +1,317 @@
+.movie-explorer {
+  --movie-ink: #182321;
+  --movie-teal: #006b60;
+  --movie-muted: #4e625c;
+  --movie-border: #d7e1da;
+  color: var(--movie-ink);
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.movie-explorer__hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(18rem, 29vw, 22rem);
+  border-radius: 1.25rem;
+  background: #142925;
+  color: #f8fbf6;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.movie-explorer__hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, #142925 12%, rgb(20 41 37 / 98%) 37%, rgb(20 41 37 / 46%) 66%, rgb(20 41 37 / 15%)),
+    var(--movie-cinema) center 53% / cover no-repeat;
+}
+
+.movie-explorer__hero-content {
+  width: min(100%, 33rem);
+}
+
+.movie-explorer__hero h1 {
+  margin: 0;
+  font: 400 clamp(2.5rem, 6.5vw, 5.3rem) / 0.98 Georgia, serif;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.movie-explorer__hero p {
+  color: #e1ebe3;
+  margin: 1.1rem 0 1.85rem;
+  line-height: 1.55;
+}
+
+.movie-explorer__search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 27rem;
+  min-height: 3.45rem;
+  border: 1px solid rgb(235 251 237 / 65%);
+  border-radius: 0.55rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.85rem;
+  background: #fff;
+  color: var(--movie-ink);
+  box-shadow: 0 0.45rem 1.25rem rgb(6 27 23 / 25%);
+}
+
+.movie-explorer__search:focus-within {
+  outline: 2px solid #83dabc;
+  outline-offset: 3px;
+}
+
+.movie-explorer__search svg,
+.movie-explorer__heart svg,
+.movie-explorer__empty svg {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.movie-explorer__search svg {
+  color: var(--movie-teal);
+}
+
+.movie-explorer__search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--movie-ink);
+  font: inherit;
+}
+
+.movie-explorer__search input::placeholder {
+  color: #60726c;
+  opacity: 1;
+}
+
+.movie-explorer__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.movie-explorer__search button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0.32rem;
+  padding: 0.35rem 0.9rem;
+  background: #e2f2ec;
+  color: #07584d;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.movie-explorer__search button:hover:not(:disabled) {
+  background: #c5e8da;
+}
+
+.movie-explorer__search button:disabled {
+  background: #eff4f0;
+  color: #556860;
+  cursor: default;
+}
+
+.movie-explorer__search button:focus-visible,
+.movie-explorer__heart:focus-visible {
+  outline: 2px solid var(--movie-teal);
+  outline-offset: 2px;
+}
+
+.movie-explorer__section {
+  margin-top: clamp(1.75rem, 5vw, 3.25rem);
+}
+
+.movie-explorer__section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.movie-explorer__section-heading h2 {
+  margin: 0;
+  font: 400 clamp(1.7rem, 4.3vw, 2.65rem) / 1.05 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.movie-explorer__section-heading p {
+  margin: 0;
+  color: var(--movie-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.movie-explorer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-explorer__card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--movie-border);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.movie-explorer__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  background: #dcece3;
+  object-fit: cover;
+}
+
+.movie-explorer__card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+  padding: 0.95rem 1rem 1.05rem;
+}
+
+.movie-explorer__card h3 {
+  margin: 0.25rem 0 0.4rem;
+  font: 400 clamp(1.18rem, 2.2vw, 1.55rem) / 1.12 Georgia, serif;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.movie-explorer__franchise,
+.movie-explorer__year {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.movie-explorer__franchise {
+  color: var(--movie-teal);
+  font-weight: 650;
+}
+
+.movie-explorer__year {
+  color: var(--movie-muted);
+}
+
+.movie-explorer__heart {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #cbded5;
+  border-radius: 50%;
+  padding: 0;
+  background: #f4faf6;
+  color: var(--movie-teal);
+  cursor: pointer;
+}
+
+.movie-explorer__heart:hover {
+  border-color: var(--movie-teal);
+}
+
+.movie-explorer__heart[aria-pressed='true'] {
+  border-color: #c0e1d3;
+  background: #daeee5;
+  color: #006155;
+}
+
+.movie-explorer__empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  border: 1px solid var(--movie-border);
+  border-radius: 0.8rem;
+  background: #f1f6f1;
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+
+.movie-explorer__empty svg {
+  color: var(--movie-teal);
+}
+
+.movie-explorer__empty h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.movie-explorer__empty p {
+  color: var(--movie-muted);
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.movie-explorer__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 52rem) {
+  .movie-explorer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .movie-explorer__hero {
+    border-radius: 0.9rem;
+    padding: 1.75rem 1.15rem;
+  }
+
+  .movie-explorer__hero::before {
+    background:
+      linear-gradient(90deg, rgb(20 41 37 / 96%), rgb(20 41 37 / 72%)),
+      var(--movie-cinema) 60% center / cover no-repeat;
+  }
+
+  .movie-explorer__hero p {
+    margin-bottom: 1.5rem;
+  }
+
+  .movie-explorer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .movie-explorer__card {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, 27%) minmax(0, 1fr);
+    min-height: 6.3rem;
+  }
+
+  .movie-explorer__poster {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .movie-explorer__card-body {
+    align-items: center;
+    padding: 0.75rem;
+  }
+}
