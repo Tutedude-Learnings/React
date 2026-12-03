@@ -1,2 +1,9 @@
 # React
 This repository contains learning about react from Tutedude. It includes assignments, projects, Notes etc.
+
+## Assignments
+
+| Assignment folder | Live GitHub Pages demo |
+| --- | --- |
+| [Portfolio and Movie Explorer](./Portfolio_Movie_Explorer_Debasish_Bihari/) | [Portfolio and Movie Explorer demo](https://tutedude-learnings.github.io/React/) |
+| [Task Manager](./Task_Manager_Debasish_Bihari/) | [Task Manager demo](https://tutedude-learnings.github.io/React/task-manager/) |
