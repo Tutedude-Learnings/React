@@ -2,6 +2,10 @@
 
 A React dashboard for Tutedude’s Side-Effect Management assignment. It opens with current conditions for Kolkata and shows temperature, weather condition, feels-like temperature, humidity, and wind speed for the city you search for.
 
+## Live demo
+
+[Open Weather Dashboard on GitHub Pages](https://tutedude-learnings.github.io/React/weather-dashboard/)
+
 ## Run locally
 
 Use Node.js 20.19+ or 22.12+.
