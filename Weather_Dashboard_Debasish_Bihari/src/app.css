@@ -1,0 +1,217 @@
+:root {
+  --weather-ink: #132745;
+  --weather-muted: #4e627d;
+  --weather-paper: #fff;
+  --weather-border: #d8e2ef;
+  --weather-accent: #2258b4;
+  --weather-gutter: clamp(1rem, 5vw, 3rem);
+  color: var(--weather-ink);
+  background: #f1f5fa;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(150deg, #e1edf9, #f1f5fa 52%, #f5f9fc);
+}
+
+button, input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #2360c0;
+  outline-offset: 3px;
+}
+
+.weather-shell {
+  width: min(68rem, calc(100% - 2 * var(--weather-gutter)));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 4.3rem) 2.5rem;
+}
+
+.weather-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-block-end: clamp(1.35rem, 4vw, 2.25rem);
+}
+
+.weather-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1.75vw, 1rem);
+}
+
+.weather-title h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4.35vw, 3.55rem);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.weather-brand-mark {
+  position: relative;
+  flex: none;
+  width: clamp(2rem, 5vw, 3.1rem);
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  background: #143663;
+}
+
+.weather-brand-mark::before,
+.weather-brand-mark::after {
+  position: absolute;
+  content: '';
+}
+
+.weather-brand-mark::before {
+  inset: 24% auto auto 33%;
+  width: 38%;
+  aspect-ratio: 1;
+  border: 1.5px solid #f7d997;
+  border-radius: 50%;
+}
+
+.weather-brand-mark::after {
+  inset: auto 22% 28%;
+  height: 1px;
+  border-radius: 2px;
+  background: #f7d997;
+  box-shadow: 0 4px #f7d997;
+}
+
+.weather-author {
+  flex: none;
+  color: var(--weather-muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.weather-search {
+  margin-block-end: 1.2rem;
+  border: 1px solid var(--weather-border);
+  border-radius: 0.95rem;
+  padding: clamp(0.85rem, 2vw, 1.2rem);
+  background: var(--weather-paper);
+  box-shadow: 0 8px 20px #17346208;
+}
+
+.weather-search label {
+  display: block;
+  margin-block-end: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.weather-search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+
+.weather-city-field {
+  position: relative;
+  min-width: 0;
+}
+
+.weather-city-field input {
+  display: block;
+  width: 100%;
+  min-height: 3.15rem;
+  border: 1px solid #c8d6e8;
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.95rem 0.65rem 2.65rem;
+  background: #f7faff;
+  color: var(--weather-ink);
+}
+
+.weather-city-field input::placeholder {
+  color: var(--weather-muted);
+  opacity: 1;
+}
+
+.weather-search-mark {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 0.88rem;
+  height: 0.88rem;
+  transform: translateY(-62%);
+  border: 1.7px solid #496588;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.weather-search-mark::after {
+  position: absolute;
+  top: 82%;
+  left: 81%;
+  width: 0.37rem;
+  height: 1.7px;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  border-radius: 2px;
+  background: #496588;
+  content: '';
+}
+
+.weather-search button {
+  min-height: 3.15rem;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.65rem 1.3rem;
+  background: var(--weather-accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.weather-search button:hover {
+  background: #17458f;
+}
+
+.weather-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  margin-block-start: 1.45rem;
+  border-top: 1px solid var(--weather-border);
+  padding-top: 1rem;
+  color: var(--weather-muted);
+  font-size: 0.875rem;
+}
+
+.weather-footer a {
+  color: inherit;
+  text-decoration-color: #8a9db7;
+  text-underline-offset: 0.2em;
+}
+
+.weather-footer a:hover {
+  color: var(--weather-accent);
+}
+
+@media (max-width: 34rem) {
+  .weather-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 26rem) {
+  .weather-search-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
