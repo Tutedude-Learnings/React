@@ -1,4 +1,4 @@
-name: Deploy React assignment to GitHub Pages
+name: Deploy React assignments to GitHub Pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/deploy-pages.yml
       - Portfolio_Movie_Explorer_Debasish_Bihari/**
+      - Task_Manager_Debasish_Bihari/**
   workflow_dispatch:
 
 permissions: {}
@@ -21,9 +22,6 @@ jobs:
     permissions:
       contents: read
       pages: read
-    defaults:
-      run:
-        working-directory: Portfolio_Movie_Explorer_Debasish_Bihari
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -34,16 +32,31 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Portfolio_Movie_Explorer_Debasish_Bihari/package-lock.json
+          cache-dependency-path: |
+            Portfolio_Movie_Explorer_Debasish_Bihari/package-lock.json
+            Task_Manager_Debasish_Bihari/package-lock.json
       - name: Read GitHub Pages configuration
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-      - name: Install dependencies
-        run: npm ci
-      - name: Build the React assignment
+      - name: Build Portfolio and Movie Explorer
+        working-directory: Portfolio_Movie_Explorer_Debasish_Bihari
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: npm run build -- --base="${PAGES_BASE_PATH%/}/"
+        run: |
+          npm ci
+          npm run build -- --base="${PAGES_BASE_PATH%/}/"
+      - name: Build the Task Manager
+        working-directory: Task_Manager_Debasish_Bihari
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          npm run build -- --base="${PAGES_BASE_PATH%/}/task-manager/"
+      - name: Add the Task Manager to the Pages site
+        run: |
+          destination=Portfolio_Movie_Explorer_Debasish_Bihari/dist/task-manager
+          test ! -e "$destination"
+          mv Task_Manager_Debasish_Bihari/dist "$destination"
       - name: Upload the production build
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
