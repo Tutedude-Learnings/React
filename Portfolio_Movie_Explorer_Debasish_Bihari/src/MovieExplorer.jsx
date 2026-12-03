@@ -45,7 +45,7 @@ function MovieCard({ movie, favourite, onToggle }) {
           aria-label={`Favourite ${movie.title}`}
           aria-pressed={favourite}
           title={favourite ? 'Remove from favourites' : 'Add to favourites'}
-          onClick={() => onToggle(movie.id)}
+          onClick={(event) => onToggle(movie.id, event.currentTarget)}
         >
           <HeartIcon filled={favourite} />
         </button>
@@ -93,6 +93,17 @@ export default function MovieExplorer() {
       }
       return nextIds
     })
+  }
+
+  function removeFavourite(movieId, button) {
+    if (button === button.ownerDocument.activeElement) {
+      const listItem = button.closest('li')
+      const adjacentItem = listItem?.nextElementSibling ?? listItem?.previousElementSibling
+      const focusTarget = adjacentItem?.querySelector('.movie-explorer__heart') ?? searchInput.current
+      focusTarget?.focus()
+    }
+
+    toggleFavourite(movieId)
   }
 
   return (
@@ -146,7 +157,7 @@ export default function MovieExplorer() {
           <p aria-live="polite">{favouriteMovies.length} saved</p>
         </div>
         {favouriteMovies.length > 0 ? (
-          <MovieGrid items={favouriteMovies} favouriteIds={favouriteIds} onToggle={toggleFavourite} />
+          <MovieGrid items={favouriteMovies} favouriteIds={favouriteIds} onToggle={removeFavourite} />
         ) : (
           <div className="movie-explorer__empty">
             <HeartIcon />

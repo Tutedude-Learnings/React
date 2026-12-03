@@ -1,7 +1,7 @@
 import { useTasks } from './TaskContext.jsx';
 import { TASK_ACTIONS } from './taskReducer.js';
 
-export default function TaskInput() {
+export default function TaskInput({ inputRef }) {
   const { dispatch } = useTasks();
 
   function addTask(event) {
@@ -26,6 +26,7 @@ export default function TaskInput() {
       <label className="task-input__label" htmlFor="new-task-title">New task</label>
       <div className="task-input__controls">
         <input
+          ref={inputRef}
           className="task-text-input"
           id="new-task-title"
           name="taskTitle"

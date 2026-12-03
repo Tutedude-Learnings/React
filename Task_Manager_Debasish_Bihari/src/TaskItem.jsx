@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTasks } from './TaskContext.jsx';
 import { TASK_ACTIONS } from './taskReducer.js';
 
-export default function TaskItem({ task }) {
+export default function TaskItem({ task, newTaskInputRef }) {
   const { state, dispatch } = useTasks();
   const isEditing = state.editingTaskId === task.id;
   const editInput = useRef(null);
@@ -44,6 +44,19 @@ export default function TaskItem({ task }) {
       event.preventDefault();
       cancelEdit();
     }
+  }
+
+  function deleteTask(event) {
+    const row = event.currentTarget.closest('li');
+
+    if (row?.contains(row.ownerDocument.activeElement)) {
+      const nextCheckbox = row.nextElementSibling?.querySelector('input[type="checkbox"]');
+      const previousCheckbox = row.previousElementSibling?.querySelector('input[type="checkbox"]');
+      const target = nextCheckbox ?? previousCheckbox ?? newTaskInputRef.current;
+      target?.focus();
+    }
+
+    dispatch({ type: TASK_ACTIONS.DELETE_TASK, id: task.id });
   }
 
   const checkbox = (
@@ -99,7 +112,7 @@ export default function TaskItem({ task }) {
               className="task-text-button task-text-button--danger"
               type="button"
               aria-label={`Delete task: ${task.title}`}
-              onClick={() => dispatch({ type: TASK_ACTIONS.DELETE_TASK, id: task.id })}
+              onClick={deleteTask}
             >
               Delete
             </button>

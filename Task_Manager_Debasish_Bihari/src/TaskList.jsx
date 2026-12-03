@@ -2,9 +2,14 @@ import TaskItem from './TaskItem.jsx';
 import { useTasks } from './TaskContext.jsx';
 import { TASK_ACTIONS } from './taskReducer.js';
 
-export default function TaskList() {
+export default function TaskList({ newTaskInputRef }) {
   const { state, dispatch } = useTasks();
   const { tasks } = state;
+
+  function clearTasks() {
+    newTaskInputRef.current?.focus();
+    dispatch({ type: TASK_ACTIONS.CLEAR_TASKS });
+  }
 
   return (
     <section className="task-list" aria-labelledby="task-list-heading">
@@ -15,7 +20,7 @@ export default function TaskList() {
           type="button"
           aria-label="Clear all tasks"
           disabled={tasks.length === 0}
-          onClick={() => dispatch({ type: TASK_ACTIONS.CLEAR_TASKS })}
+          onClick={clearTasks}
         >
           Clear all
         </button>
@@ -23,7 +28,9 @@ export default function TaskList() {
 
       {tasks.length ? (
         <ul className="task-list__items" role="list">
-          {tasks.map((task) => <TaskItem key={task.id} task={task} />)}
+          {tasks.map((task) => (
+            <TaskItem key={task.id} task={task} newTaskInputRef={newTaskInputRef} />
+          ))}
         </ul>
       ) : (
         <div className="task-list__empty">

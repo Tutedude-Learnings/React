@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { TaskProvider } from './TaskContext.jsx'
 import TaskInput from './TaskInput.jsx'
@@ -8,6 +8,8 @@ import './app.css'
 import './tasks.css'
 
 function App() {
+  const newTaskInputRef = useRef(null)
+
   return (
     <>
       <header className="site-header">
@@ -26,8 +28,8 @@ function App() {
         <h1>My tasks</h1>
         <div className="workspace-grid">
           <section className="task-panel" aria-label="Manage tasks">
-            <TaskInput />
-            <TaskList />
+            <TaskInput inputRef={newTaskInputRef} />
+            <TaskList newTaskInputRef={newTaskInputRef} />
           </section>
           <TaskSummary />
         </div>
