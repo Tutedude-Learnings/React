@@ -2,6 +2,10 @@
 
 My two mini projects for Tutedude's React Essentials assignment. The portfolio uses reusable components and skill props, and lets you switch themes, cycle through three views of the supplied portrait, show a greeting, and give likes. Movie Explorer searches a local collection of Marvel and DC films and brings your selected films together under Favourite Movies.
 
+## Live demo
+
+[Open Portfolio and Movie Explorer on GitHub Pages](https://tutedude-learnings.github.io/React/)
+
 ## Run locally
 
 Use Node.js 20.19+ or 22.12+.
