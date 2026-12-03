@@ -2,6 +2,10 @@
 
 A React task manager for Tutedude’s React Advanced State Management assignment. The app uses Context to share tasks and `useReducer` to handle adding, editing, completing, deleting, and clearing tasks. The summary updates as the list changes.
 
+## Live demo
+
+[Open Task Manager on GitHub Pages](https://tutedude-learnings.github.io/React/task-manager/)
+
 ## Run locally
 
 Use Node.js 20.19+ or 22.12+.
