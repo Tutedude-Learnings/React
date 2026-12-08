@@ -8,3 +8,4 @@ This repository contains learning about react from Tutedude. It includes assignm
 | [Portfolio and Movie Explorer](./Portfolio_Movie_Explorer_Debasish_Bihari/) | [Portfolio and Movie Explorer demo](https://tutedude-learnings.github.io/React/) |
 | [Task Manager](./Task_Manager_Debasish_Bihari/) | [Task Manager demo](https://tutedude-learnings.github.io/React/task-manager/) |
 | [Weather Dashboard](./Weather_Dashboard_Debasish_Bihari/) | [Weather Dashboard demo](https://tutedude-learnings.github.io/React/weather-dashboard/) |
+| [Student Grade Tracker](./Student_Grade_Tracker_Debasish_Bihari/) | [Student Grade Tracker demo](https://tutedude-learnings.github.io/React/student-grade-tracker/) |
