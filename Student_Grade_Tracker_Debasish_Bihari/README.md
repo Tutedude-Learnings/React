@@ -2,6 +2,10 @@
 
 A React gradebook for Tutedude’s Class-Based Components assignment. Add students, edit grades, mark a student passed or failed, remove entries, and filter or sort the roster. The app opens with six sample students.
 
+## Live demo
+
+[Open Student Grade Tracker on GitHub Pages](https://tutedude-learnings.github.io/React/student-grade-tracker/)
+
 ## Run locally
 
 Use Node.js 20.19+ or 22.12+. Run these commands from this assignment folder.
