@@ -1,0 +1,162 @@
+:root {
+  --grade-ink: #192342;
+  --grade-muted: #546183;
+  --grade-accent: #414cb9;
+  --grade-border: #dce2f2;
+  --grade-gutter: clamp(0.9rem, 4.4vw, 3rem);
+  color: var(--grade-ink);
+  background: #f3f5fd;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 16% 0, #e5eafe, transparent 58rem),
+    linear-gradient(140deg, #f2f4fc, #f8f9fd);
+}
+
+button, input, select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--grade-accent);
+  outline-offset: 3px;
+}
+
+.gradebook {
+  width: min(74rem, calc(100% - 2 * var(--grade-gutter)));
+  margin-inline: auto;
+  padding-block: clamp(1.65rem, 4.8vw, 4rem) 3rem;
+}
+
+.gradebook-header,
+.gradebook-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1.25rem);
+}
+
+.gradebook-header {
+  justify-content: space-between;
+  margin-block-end: clamp(1.25rem, 3vw, 2rem);
+}
+
+.gradebook-title h1 {
+  margin: 0;
+  font: 400 clamp(2.05rem, 5vw, 3.85rem) / 1.03 Georgia, serif;
+  letter-spacing: -0.064em;
+  text-wrap: balance;
+}
+
+.gradebook-owner {
+  flex: none;
+  margin: 0;
+  color: var(--grade-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.gradebook-mark {
+  display: grid;
+  flex: none;
+  width: clamp(2.2rem, 4.15vw, 3.35rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #28358e;
+}
+
+.gradebook-mark > span {
+  position: relative;
+  width: 42%;
+  height: 51%;
+  border: 1.5px solid #eef0ff;
+  border-radius: 0.18rem;
+}
+
+.gradebook-mark > span::after {
+  position: absolute;
+  inset: 30% 24% auto;
+  height: 1px;
+  background: #eef0ff;
+  box-shadow: 0 4px #eef0ff;
+  content: '';
+}
+
+.class-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.15rem);
+  margin: 0 0 clamp(0.9rem, 2.5vw, 1.5rem);
+}
+
+.class-summary-card {
+  min-width: 0;
+  border: 1px solid var(--grade-border);
+  border-radius: 0.9rem;
+  padding: clamp(0.65rem, 2vw, 1.3rem);
+  background: #fff;
+  box-shadow: 0 4px 18px #25385a08;
+}
+
+.class-summary-card dt {
+  color: var(--grade-muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.class-summary-card dd {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.65rem);
+  font-weight: 680;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-summary-card--passed dd { color: #1b6848; }
+.class-summary-card--failed dd { color: #a3334d; }
+
+.gradebook-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 0.42fr);
+  grid-template-areas: 'list form';
+  align-items: start;
+  gap: clamp(0.9rem, 2.5vw, 1.5rem);
+}
+
+.gradebook-form { grid-area: form; min-width: 0; }
+.gradebook-list { grid-area: list; min-width: 0; }
+
+.gradebook-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 54rem) {
+  .gradebook-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'form' 'list';
+  }
+}
+
+@media (max-width: 36rem) {
+  .gradebook-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
