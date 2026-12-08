@@ -8,6 +8,7 @@ on:
       - Portfolio_Movie_Explorer_Debasish_Bihari/**
       - Task_Manager_Debasish_Bihari/**
       - Weather_Dashboard_Debasish_Bihari/**
+      - Student_Grade_Tracker_Debasish_Bihari/**
   workflow_dispatch:
 
 permissions: {}
@@ -37,6 +38,7 @@ jobs:
             Portfolio_Movie_Explorer_Debasish_Bihari/package-lock.json
             Task_Manager_Debasish_Bihari/package-lock.json
             Weather_Dashboard_Debasish_Bihari/package-lock.json
+            Student_Grade_Tracker_Debasish_Bihari/package-lock.json
       - name: Read GitHub Pages configuration
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
@@ -61,13 +63,22 @@ jobs:
         run: |
           npm ci
           npm run build -- --base="${PAGES_BASE_PATH%/}/weather-dashboard/"
+      - name: Build the Student Grade Tracker
+        working-directory: Student_Grade_Tracker_Debasish_Bihari
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          npm run build -- --base="${PAGES_BASE_PATH%/}/student-grade-tracker/"
       - name: Assemble the Pages site
         run: |
           site=Portfolio_Movie_Explorer_Debasish_Bihari/dist
           test ! -e "$site/task-manager"
           test ! -e "$site/weather-dashboard"
+          test ! -e "$site/student-grade-tracker"
           mv Task_Manager_Debasish_Bihari/dist "$site/task-manager"
           mv Weather_Dashboard_Debasish_Bihari/dist "$site/weather-dashboard"
+          mv Student_Grade_Tracker_Debasish_Bihari/dist "$site/student-grade-tracker"
       - name: Upload the production build
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
