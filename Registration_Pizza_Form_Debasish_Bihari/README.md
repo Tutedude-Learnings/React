@@ -2,6 +2,10 @@
 
 Debasish Bihari’s React Forms and Validation assignment. Open **Order pizza** to build an order and **Register** to try the registration form.
 
+## Live demo
+
+[Open User Registration and Mario’s Pizza on GitHub Pages](https://tutedude-learnings.github.io/React/registration-pizza/)
+
 ## Run locally
 
 Use Node.js 20.19+ or 22.12+. Run these commands from this assignment folder.
