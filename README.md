@@ -9,3 +9,4 @@ This repository contains learning about react from Tutedude. It includes assignm
 | [Task Manager](./Task_Manager_Debasish_Bihari/) | [Task Manager demo](https://tutedude-learnings.github.io/React/task-manager/) |
 | [Weather Dashboard](./Weather_Dashboard_Debasish_Bihari/) | [Weather Dashboard demo](https://tutedude-learnings.github.io/React/weather-dashboard/) |
 | [Student Grade Tracker](./Student_Grade_Tracker_Debasish_Bihari/) | [Student Grade Tracker demo](https://tutedude-learnings.github.io/React/student-grade-tracker/) |
+| [Personal Expense Tracker](./Expense_Tracker_Debasish_Bihari/) | [Personal Expense Tracker demo](https://tutedude-learnings.github.io/React/expense-tracker/) |
