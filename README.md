@@ -10,3 +10,4 @@ This repository contains learning about react from Tutedude. It includes assignm
 | [Weather Dashboard](./Weather_Dashboard_Debasish_Bihari/) | [Weather Dashboard demo](https://tutedude-learnings.github.io/React/weather-dashboard/) |
 | [Student Grade Tracker](./Student_Grade_Tracker_Debasish_Bihari/) | [Student Grade Tracker demo](https://tutedude-learnings.github.io/React/student-grade-tracker/) |
 | [Personal Expense Tracker](./Expense_Tracker_Debasish_Bihari/) | [Personal Expense Tracker demo](https://tutedude-learnings.github.io/React/expense-tracker/) |
+| [User Registration and Mario’s Pizza](./Registration_Pizza_Form_Debasish_Bihari/) | [User Registration and Mario’s Pizza demo](https://tutedude-learnings.github.io/React/registration-pizza/) |
