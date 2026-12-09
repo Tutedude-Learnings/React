@@ -2,6 +2,10 @@
 
 A React assignment by Debasish Bihari. Record, edit, delete, and mark expenses for review. Search by title or category, filter by category or an inclusive date range, and sort by date, amount, or category.
 
+## Live demo
+
+[Open Personal Expense Tracker on GitHub Pages](https://tutedude-learnings.github.io/React/expense-tracker/)
+
 ## Run locally
 
 Use Node.js 20.19+ or 22.12+. Run these commands from this assignment folder.
