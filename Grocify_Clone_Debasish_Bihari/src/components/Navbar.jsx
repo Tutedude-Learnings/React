@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Heart, Menu, Moon, Search, ShoppingBasket, ShoppingCart, Sun, X } from 'lucide-react';
 
 const links = [
@@ -80,8 +80,26 @@ export default function Navbar({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
+  const headerRef = useRef(null);
   const menuButton = useRef(null);
   const isDark = theme === 'dark';
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const rootStyle = document.documentElement.style;
+    const updateHeight = () => {
+      rootStyle.setProperty('--grocify-header-height', `${header.getBoundingClientRect().height}px`);
+    };
+
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+
+    return () => {
+      observer.disconnect();
+      rootStyle.removeProperty('--grocify-header-height');
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -113,7 +131,7 @@ export default function Navbar({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="flex min-h-16 items-center justify-between gap-2.5 lg:min-h-[4.75rem] lg:gap-6">
           <a

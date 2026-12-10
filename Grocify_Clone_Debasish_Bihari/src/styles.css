@@ -36,8 +36,10 @@
 }
 
 html {
+  --grocify-header-fallback: 7.25rem;
   scroll-behavior: smooth;
-  scroll-padding-top: 7.75rem;
+  scroll-padding-top: calc(var(--grocify-header-height, var(--grocify-header-fallback)) + 0.5rem);
+  scroll-padding-bottom: 0.5rem;
 }
 
 body {
@@ -99,7 +101,7 @@ dialog::backdrop {
 }
 
 @media (min-width: 64rem) {
-  html { scroll-padding-top: 5.5rem; }
+  html { --grocify-header-fallback: 5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
