@@ -11,6 +11,7 @@ on:
       - Student_Grade_Tracker_Debasish_Bihari/**
       - Expense_Tracker_Debasish_Bihari/**
       - Registration_Pizza_Form_Debasish_Bihari/**
+      - Redux_Signup_Pizza_App_Debasish_Bihari/**
   workflow_dispatch:
 
 permissions: {}
@@ -43,6 +44,7 @@ jobs:
             Student_Grade_Tracker_Debasish_Bihari/package-lock.json
             Expense_Tracker_Debasish_Bihari/package-lock.json
             Registration_Pizza_Form_Debasish_Bihari/package-lock.json
+            Redux_Signup_Pizza_App_Debasish_Bihari/package-lock.json
       - name: Read GitHub Pages configuration
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
@@ -88,6 +90,11 @@ jobs:
         run: |
           npm ci
           npm run build -- --base="${PAGES_BASE_PATH%/}/registration-pizza/"
+      - name: Build Redux Signup and Pizza Ordering
+        working-directory: Redux_Signup_Pizza_App_Debasish_Bihari
+        run: |
+          npm ci
+          npm run build
       - name: Assemble the Pages site
         run: |
           site=Portfolio_Movie_Explorer_Debasish_Bihari/dist
@@ -96,11 +103,13 @@ jobs:
           test ! -e "$site/student-grade-tracker"
           test ! -e "$site/expense-tracker"
           test ! -e "$site/registration-pizza"
+          test ! -e "$site/redux-signup-pizza"
           mv Task_Manager_Debasish_Bihari/dist "$site/task-manager"
           mv Weather_Dashboard_Debasish_Bihari/dist "$site/weather-dashboard"
           mv Student_Grade_Tracker_Debasish_Bihari/dist "$site/student-grade-tracker"
           mv Expense_Tracker_Debasish_Bihari/dist "$site/expense-tracker"
           mv Registration_Pizza_Form_Debasish_Bihari/dist "$site/registration-pizza"
+          mv Redux_Signup_Pizza_App_Debasish_Bihari/dist "$site/redux-signup-pizza"
       - name: Upload the production build
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
