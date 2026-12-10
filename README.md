@@ -13,3 +13,4 @@ This repository contains learning about react from Tutedude. It includes assignm
 | [User Registration and Mario’s Pizza](./Registration_Pizza_Form_Debasish_Bihari/) | [User Registration and Mario’s Pizza demo](https://tutedude-learnings.github.io/React/registration-pizza/) |
 | [Redux Signup and Pizza Ordering](./Redux_Signup_Pizza_App_Debasish_Bihari/) | [Redux Signup and Pizza Ordering demo](https://tutedude-learnings.github.io/React/redux-signup-pizza/) |
 | [Multi-Page Authentication App](./Auth_Routing_App_Debasish_Bihari/) | [Multi-Page Authentication App demo](https://tutedude-learnings.github.io/React/auth-routing/) |
+| [Grocify Clone](./Grocify_Clone_Debasish_Bihari/) | [Grocify Clone demo](https://tutedude-learnings.github.io/React/grocify/) |
