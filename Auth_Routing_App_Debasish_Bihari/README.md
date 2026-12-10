@@ -2,6 +2,10 @@
 
 Assignment 8 by Debasish Bihari. Fieldwork is an order workspace built with React Router and React Context. The demo includes signup, login, logout, a protected dashboard, dynamic profiles and orders, and a counter on the About page.
 
+## Live demo
+
+[Open Fieldwork on GitHub Pages](https://tutedude-learnings.github.io/React/auth-routing/)
+
 ## Run locally
 
 Use Node.js 22.12+ and run these commands from this assignment folder.
