@@ -2,6 +2,10 @@
 
 React Essentials Assignment 9 by Debasish Bihari. A responsive grocery homepage built with React, Vite, Tailwind CSS, and Framer Motion.
 
+## Live demo
+
+[Open Grocify on GitHub Pages](https://tutedude-learnings.github.io/React/grocify/)
+
 ## Run locally
 
 Use Node.js 22.12 or later and run these commands from this folder.
