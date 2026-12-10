@@ -2,6 +2,10 @@
 
 Assignment 7 by Debasish Bihari. Forno Pizza is a React and Redux Toolkit demo that takes the user from pizza customization to a local demo account and an itemized order receipt.
 
+## Live demo
+
+[Open Forno Pizza on GitHub Pages](https://tutedude-learnings.github.io/React/redux-signup-pizza/)
+
 ## Run locally
 
 From this folder, run:
