@@ -304,6 +304,7 @@ p { line-height: 1.55; }
 @media (max-width: 770px) {
   .order-layout, .cart-layout, .checkout-layout { grid-template-columns: minmax(0, 1fr); }
   .preview { position: static; }
+  .toast:not(.toast--empty) { position: static; width: min(100%, 23rem); margin: 1rem auto 0; }
   .menu-hero { min-height: 216px; }
   .menu-hero img { min-height: 100%; }
 }

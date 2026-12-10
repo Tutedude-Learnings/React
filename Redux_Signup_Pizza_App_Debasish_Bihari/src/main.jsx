@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider, useDispatch, useSelector } from 'react-redux'
 import Account from './Account.jsx'
@@ -6,7 +6,7 @@ import Cart from './Cart.jsx'
 import Checkout from './Checkout.jsx'
 import Menu from './Menu.jsx'
 import logo from './assets/forno.svg'
-import { selectCart, selectSession, selectToast, store, uiActions } from './store/index.js'
+import { addConfiguredPizza, selectCart, selectSession, selectToast, store, uiActions } from './store/index.js'
 import './app.css'
 
 const routes = { menu: 'Menu', cart: 'Cart', signup: 'Account', checkout: 'Checkout' }
@@ -17,6 +17,12 @@ function readRoute() {
   return Object.hasOwn(routes, fragment) ? fragment : 'menu'
 }
 
+function focusPageHeading(content, options) {
+  const target = content.querySelector('h1') ?? content
+  target.tabIndex = -1
+  target.focus(options)
+}
+
 function App() {
   const [route, setRoute] = useState(readRoute)
   const page = route.split('/')[0]
@@ -24,6 +30,9 @@ function App() {
   const session = useSelector(selectSession)
   const toast = useSelector(selectToast)
   const dispatch = useDispatch()
+  const content = useRef(null)
+  const notificationTrigger = useRef(null)
+  const previousNotificationFocus = useRef(null)
 
   useEffect(() => {
     function handleNavigation() {
@@ -38,15 +47,11 @@ function App() {
   }, [page])
 
   useEffect(() => {
-    function focusPage() {
-      const title = document.querySelector('#content h1')
-      if (!title) return
-      title.tabIndex = -1
-      title.focus({ preventScroll: true })
-      window.scrollTo(0, 0)
-    }
     const frame = window.requestAnimationFrame(() => {
-      if (window.location.hash) focusPage()
+      if (window.location.hash) {
+        focusPageHeading(content.current, { preventScroll: true })
+        window.scrollTo(0, 0)
+      }
     })
     return () => window.cancelAnimationFrame(frame)
   }, [route])
@@ -57,7 +62,23 @@ function App() {
 
   function skipToContent(event) {
     event.preventDefault()
-    document.getElementById('content').focus()
+    content.current.focus()
+  }
+
+  function addPizza(submitter) {
+    notificationTrigger.current = submitter
+    dispatch(addConfiguredPizza())
+  }
+
+  function dismissNotification() {
+    const target = [notificationTrigger.current, previousNotificationFocus.current].find(
+      (element) => element?.isConnected && !element.matches(':disabled') && element.getClientRects().length,
+    )
+    if (target) target.focus()
+    else focusPageHeading(content.current)
+    notificationTrigger.current = null
+    previousNotificationFocus.current = null
+    dispatch(uiActions.dismissToast())
   }
 
   return (
@@ -86,19 +107,23 @@ function App() {
         </div>
       </header>
 
-      <main className="app-content" id="content" tabIndex={-1}>
-        {page === 'menu' && <Menu navigate={navigate} />}
+      <main className="app-content" id="content" ref={content} tabIndex={-1}>
+        {page === 'menu' && <Menu navigate={navigate} onAddPizza={addPizza} />}
         {page === 'signup' && <Account navigate={navigate} returnToCheckout={route === 'signup/checkout'} />}
         {page === 'cart' && <Cart navigate={navigate} />}
         {page === 'checkout' && <Checkout navigate={navigate} requireAccount={() => navigate('signup/checkout')} />}
+        <div className={toast ? 'toast' : 'toast toast--empty'}>
+          <p role="status" aria-atomic="true">{toast}</p>
+          {toast && (
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              onFocus={(event) => { previousNotificationFocus.current = event.relatedTarget }}
+              onClick={dismissNotification}
+            >×</button>
+          )}
+        </div>
       </main>
-
-      <div className={toast ? 'toast' : 'toast toast--empty'}>
-        <p role="status" aria-atomic="true">{toast}</p>
-        {toast && (
-          <button type="button" aria-label="Dismiss notification" onClick={() => dispatch(uiActions.dismissToast())}>×</button>
-        )}
-      </div>
 
       <footer className="site-footer">
         <span>Forno Pizza</span>

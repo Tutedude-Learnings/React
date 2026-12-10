@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux'
 import hero from './assets/pizza-hero.jpg'
 import { CRUSTS, DIP_FLAVOURS, SIDES, SIZES, TOPPINGS, formatPrice } from './menu.js'
-import { addConfiguredPizza, pizzaActions, selectCart, selectPizza, selectPizzaQuote } from './store/index.js'
+import { pizzaActions, selectCart, selectPizza, selectPizzaQuote } from './store/index.js'
 
 function Choices({ title, className = '', items, selected, onSelect, blocked = [] }) {
   return (
@@ -63,7 +63,7 @@ function Preview({ quote, cartCount, navigate }) {
   )
 }
 
-export default function Menu({ navigate }) {
+export default function Menu({ navigate, onAddPizza }) {
   const dispatch = useDispatch()
   const pizza = useSelector(selectPizza)
   const quote = useSelector(selectPizzaQuote)
@@ -72,7 +72,7 @@ export default function Menu({ navigate }) {
 
   function submitPizza(event) {
     event.preventDefault()
-    dispatch(addConfiguredPizza())
+    onAddPizza(event.nativeEvent.submitter)
   }
 
   return (
