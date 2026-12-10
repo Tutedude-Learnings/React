@@ -10,6 +10,7 @@ on:
       - Weather_Dashboard_Debasish_Bihari/**
       - Student_Grade_Tracker_Debasish_Bihari/**
       - Expense_Tracker_Debasish_Bihari/**
+      - Auth_Routing_App_Debasish_Bihari/**
       - Registration_Pizza_Form_Debasish_Bihari/**
       - Redux_Signup_Pizza_App_Debasish_Bihari/**
   workflow_dispatch:
@@ -43,6 +44,7 @@ jobs:
             Weather_Dashboard_Debasish_Bihari/package-lock.json
             Student_Grade_Tracker_Debasish_Bihari/package-lock.json
             Expense_Tracker_Debasish_Bihari/package-lock.json
+            Auth_Routing_App_Debasish_Bihari/package-lock.json
             Registration_Pizza_Form_Debasish_Bihari/package-lock.json
             Redux_Signup_Pizza_App_Debasish_Bihari/package-lock.json
       - name: Read GitHub Pages configuration
@@ -83,6 +85,14 @@ jobs:
         run: |
           npm ci
           npm run build -- --base="${PAGES_BASE_PATH%/}/expense-tracker/"
+      - name: Build Multi-Page Authentication App
+        working-directory: Auth_Routing_App_Debasish_Bihari
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          npm test
+          npm run build -- --base="${PAGES_BASE_PATH%/}/auth-routing/"
       - name: Build User Registration and Mario's Pizza
         working-directory: Registration_Pizza_Form_Debasish_Bihari
         env:
@@ -96,6 +106,8 @@ jobs:
           npm ci
           npm run build
       - name: Assemble the Pages site
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           site=Portfolio_Movie_Explorer_Debasish_Bihari/dist
           test ! -e "$site/task-manager"
@@ -103,12 +115,16 @@ jobs:
           test ! -e "$site/student-grade-tracker"
           test ! -e "$site/expense-tracker"
           test ! -e "$site/registration-pizza"
+          test ! -e "$site/auth-routing"
+          test ! -e "$site/404.html"
           test ! -e "$site/redux-signup-pizza"
           mv Task_Manager_Debasish_Bihari/dist "$site/task-manager"
           mv Weather_Dashboard_Debasish_Bihari/dist "$site/weather-dashboard"
           mv Student_Grade_Tracker_Debasish_Bihari/dist "$site/student-grade-tracker"
           mv Expense_Tracker_Debasish_Bihari/dist "$site/expense-tracker"
           mv Registration_Pizza_Form_Debasish_Bihari/dist "$site/registration-pizza"
+          mv Auth_Routing_App_Debasish_Bihari/dist "$site/auth-routing"
+          node Auth_Routing_App_Debasish_Bihari/scripts/write-pages-fallback.mjs "${PAGES_BASE_PATH%/}/auth-routing/" "$site/404.html"
           mv Redux_Signup_Pizza_App_Debasish_Bihari/dist "$site/redux-signup-pizza"
       - name: Upload the production build
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5

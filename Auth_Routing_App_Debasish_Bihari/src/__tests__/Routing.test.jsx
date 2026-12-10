@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { Link, MemoryRouter, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from '../auth/AuthContext.jsx'
 import AppRoutes from '../routes/AppRoutes.jsx'
+import { PAGES_ROUTE_KEY, restorePagesLocation } from '../routes/pagesLocation.js'
 import App from '../App.jsx'
 
 const requestedOrder = '/order/FW-1042?view=items#order-items-title'
@@ -37,6 +38,30 @@ function renderRoutes(initialEntry) {
 beforeEach(() => {
   localStorage.clear()
   sessionStorage.clear()
+})
+
+test('restores a Pages deep link before BrowserRouter starts', () => {
+  const base = '/React/auth-routing/'
+  const original = base + 'order/FW-1042?view=items&sort=asc#order-items-title'
+  const entry = new URL(base + '#' + new URLSearchParams({ [PAGES_ROUTE_KEY]: original }), 'https://pages.example')
+  const history = { state: { key: 'existing' }, replaceState: jest.fn() }
+
+  restorePagesLocation(base, entry, history)
+
+  expect(history.replaceState).toHaveBeenCalledWith(history.state, '', original)
+})
+
+test('leaves normal Pages links and routes outside the assignment alone', () => {
+  const base = '/React/auth-routing/'
+  const history = { replaceState: jest.fn() }
+
+  for (const path of [base, base + 'profile/example', '/React/task-manager/', base + '../task-manager/', '//example.org/auth-routing/']) {
+    const entry = new URL(base + '#' + new URLSearchParams({ [PAGES_ROUTE_KEY]: path }), 'https://pages.example')
+    if (path === base + 'profile/example') entry.pathname = path
+    restorePagesLocation(base, entry, history)
+  }
+
+  expect(history.replaceState).not.toHaveBeenCalled()
 })
 
 test('exposes About and its counter without an account', () => {
