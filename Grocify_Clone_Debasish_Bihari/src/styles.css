@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --color-paper: var(--grocify-paper);
+  --color-surface: var(--grocify-surface);
+  --color-ink: var(--grocify-ink);
+  --color-muted: var(--grocify-muted);
+  --color-line: var(--grocify-line);
+  --color-brand: #f97316;
+  --color-brand-ink: var(--grocify-accent);
+  --color-cta: #261708;
+  --color-peach: var(--grocify-peach);
+}
+
+:root {
+  color-scheme: light;
+  --grocify-paper: #fffefa;
+  --grocify-surface: #faf7f0;
+  --grocify-ink: #273421;
+  --grocify-muted: #54614e;
+  --grocify-line: #e8e1d4;
+  --grocify-accent: #ab410d;
+  --grocify-peach: #fff1dd;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --grocify-paper: #20261d;
+  --grocify-surface: #282f24;
+  --grocify-ink: #f3f3e7;
+  --grocify-muted: #c4cbbb;
+  --grocify-line: #454d3c;
+  --grocify-accent: #ffae72;
+  --grocify-peach: #342b20;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.75rem;
+}
+
+body {
+  min-width: 0;
+  background: var(--grocify-paper);
+  color: var(--grocify-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--grocify-accent);
+  outline-offset: 3px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+dialog::backdrop {
+  background: rgb(22 26 19 / 53%);
+}
+
+.content-width {
+  @apply mx-auto w-full max-w-7xl px-6 lg:px-12;
+}
+
+.section-title {
+  @apply text-3xl leading-tight font-black tracking-[-0.045em] sm:text-4xl;
+}
+
+.quantity-button {
+  @apply grid size-9 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-surface disabled:opacity-45;
+}
+
+.product-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image img {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(var(--product-column) * -100%);
+  width: 300%;
+  max-width: none;
+  transform: translateY(-50%);
+}
+
+.skip-link {
+  @apply fixed top-2 left-3 z-50 -translate-y-24 rounded-lg bg-brand px-4 py-2 font-bold text-cta focus:translate-y-0;
+}
+
+.basket-float {
+  animation: basket-float 5s ease-in-out infinite;
+}
+
+@keyframes basket-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (min-width: 64rem) {
+  html { scroll-padding-top: 5.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .basket-float { animation: none; }
+}
